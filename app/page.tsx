@@ -27,6 +27,7 @@ import {
   Search,
   Store,
   Package,
+  Car,
 } from "lucide-react";
 
 const CHECKLIST_HREF = "/2026-e-ticaret-vergi-checklist.pdf";
@@ -141,6 +142,9 @@ export default function Home() {
           </a>
           <a href="/e-ticaret-maliyet" className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-slate-400 transition hover:text-slate-200">
             <Package className="h-3.5 w-3.5 text-teal-400" /> Depolama ve kargo
+          </a>
+          <a href="/otomobil-gider" className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-slate-400 transition hover:text-slate-200">
+            <Car className="h-3.5 w-3.5 text-amber-400" /> Otomobil gideri
           </a>
         </div>
       </section>

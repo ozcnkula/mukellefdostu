@@ -41,6 +41,13 @@ export function ArticleTemplate({
               </a>
             </p>
           ))}
+          {article.tool ? (
+            <p>
+              <a href={article.tool.href} className="font-medium text-amber-400 underline decoration-amber-500/50 underline-offset-2">
+                {article.tool.label}
+              </a>
+            </p>
+          ) : null}
         </div>
       ) : null}
 

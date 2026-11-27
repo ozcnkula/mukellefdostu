@@ -41,6 +41,7 @@ export type Article = {
   table?: ArticleTable;
   calendar?: CalendarItem[];
   faq?: FaqItem[];
+  tool?: { href: string; label: string };
 };
 
 export type Category = {
@@ -346,6 +347,33 @@ export const knowledgeBase = {
               paragraphs: [
                 "İleride ortak almak veya pay devretmek konuşuluyorsa limitedin pay yapısı, şahıs işletmesinin devrinden farklı bir yol sunar. Bu esneklik, düşük kârda vergi avantajı anlamına gelmez.",
                 "Bağlantıdaki varsayım küçük personel ve ofis gideriyle kârı şirkette bırakır. Kendi rakamınızı simülatörde değiştirin.",
+              ],
+            },
+          ],
+        },
+        {
+          slug: "otomobil-gider-2026",
+          title: "Şirket Üzerine Otomobil Aldım, Bütün Giderleri Vergiden Düşebilir Miyim?",
+          summary:
+            "2026’da binek otomobilde yakıtın %70’i, kiranın aylık sınırı ve alışta ÖTV, KDV ile amortisman tavanı aynı kararda durur.",
+          minutes: 5,
+          updated: "27 Kasım 2026",
+          scopeNote: columnScopeNote,
+          tool: {
+            href: "/otomobil-gider",
+            label: "5 soru ve gider / KKEG simülatörünü aç",
+          },
+          sections: [
+            {
+              heading: "Her satır aynı gider değildir",
+              paragraphs: [
+                "Yakıt, bakım, onarım ve sigortada genel ayrım %70 gider, %30 kanunen kabul edilmeyen giderdir. Binek otomobil KDV’si genel kural olarak indirilmez. MTV gider yazılmaz.",
+                "2026 tutarları: doğrudan gider yazılabilecek ÖTV ve KDV 1.200.000 TL, vergiler hariç iktisap bedeli 1.380.000 TL, vergi maliyete eklenmiş veya ikinci el alışta 2.600.000 TL. Aylık kira sınırı KDV hariç 46.000 TL’dir.",
+              ],
+              points: [
+                "Sınırı aşan kısım, oranın içinde diye matrahtan düşmez.",
+                "Satın alma ve kiralama, süre ve nakit akışına göre ayrı konuşulur.",
+                "Hesaplayıcı varsayımdır; beyanname tutarı belgeden çıkar.",
               ],
             },
           ],
