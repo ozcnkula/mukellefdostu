@@ -26,6 +26,7 @@ import {
   Sparkles,
   Search,
   Store,
+  Package,
 } from "lucide-react";
 
 const CHECKLIST_HREF = "/2026-e-ticaret-vergi-checklist.pdf";
@@ -137,6 +138,9 @@ export default function Home() {
           </a>
           <a href="/e-ticaret-vergi" className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-slate-400 transition hover:text-slate-200">
             <Store className="h-3.5 w-3.5 text-teal-400" /> E-ticaret vergi rehberi
+          </a>
+          <a href="/e-ticaret-maliyet" className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-slate-400 transition hover:text-slate-200">
+            <Package className="h-3.5 w-3.5 text-teal-400" /> Depolama ve kargo
           </a>
         </div>
       </section>

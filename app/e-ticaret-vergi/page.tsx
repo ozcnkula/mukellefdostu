@@ -23,7 +23,7 @@ export default function EticaretVergiPage() {
         ETGB ile yapılan teslimlerde KDV istisnası ve iade, gümrük ve fatura belgelerinin uyumuna bağlıdır. Her kargo gönderisi kendiliğinden iade doğurmaz.
       </p>
       <p>
-        Karşılaştırma için <a className="text-teal-300 hover:text-teal-200" href="/#hesaplayici">vergi ve Bağ-Kur hesaplayıcı</a>, kuruluştan sonraki liste için <a className="text-teal-300 hover:text-teal-200" href="/#lead-form">checklist</a> kullanılabilir. İkisi de bağlayıcı hesap değildir.
+        Depolama, elleçleme ve kargo tahmini için <a className="text-teal-300 hover:text-teal-200" href="/e-ticaret-maliyet">maliyet hesaplayıcı</a>, karşılaştırma için <a className="text-teal-300 hover:text-teal-200" href="/#hesaplayici">vergi ve Bağ-Kur hesaplayıcı</a>, kuruluştan sonraki liste için <a className="text-teal-300 hover:text-teal-200" href="/#lead-form">checklist</a> kullanılabilir. Bunlar bağlayıcı hesap değildir.
       </p>
     </InfoPage>
   );

@@ -108,6 +108,8 @@ function readShareParams() {
   const gelir = readAmount(params, "gelir", 12_000_000);
   const kar = readAmount(params, "kar", 12_000_000);
 
+  const logistics = readAmount(params, "lojistik", 12_000_000);
+
   if (gelir !== null) {
     return {
       revenue: gelir,
@@ -115,15 +117,16 @@ function readShareParams() {
       office: readAmount(params, "ofis", 3_000_000) ?? 0,
       marketing: readAmount(params, "pazarlama", 3_000_000) ?? 0,
       vehicle: readAmount(params, "arac", 3_000_000) ?? 0,
+      logistics,
       distribution,
     };
   }
 
   if (kar !== null) {
-    return { revenue: kar, staff: 0, office: 0, marketing: 0, vehicle: 0, distribution };
+    return { revenue: kar, staff: 0, office: 0, marketing: 0, vehicle: 0, logistics, distribution };
   }
 
-  return { revenue: null, staff: null, office: null, marketing: null, vehicle: null, distribution };
+  return { revenue: null, staff: null, office: null, marketing: null, vehicle: null, logistics, distribution };
 }
 
 function MoneySlider({
@@ -168,6 +171,7 @@ export default function TaxCalculator() {
   const [office, setOffice] = useState(100_000);
   const [marketing, setMarketing] = useState(50_000);
   const [vehicle, setVehicle] = useState(50_000);
+  const [logistics, setLogistics] = useState(0);
   const [distribution, setDistribution] = useState(0);
   const [used, setUsed] = useState(false);
   const reportedUse = useRef(false);
@@ -175,7 +179,7 @@ export default function TaxCalculator() {
   const [match, setMatch] = useState({ name: "", contact: "", focus: "" as "" | MatchFocus, consent: false });
   const [matchState, setMatchState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [matchError, setMatchError] = useState("");
-  const expenses = staff + office + marketing + vehicle;
+  const expenses = staff + office + marketing + vehicle + logistics;
   const profit = Math.max(0, revenue - expenses);
   const result = compare(profit, distribution);
   const soleWins = result.soleNet >= result.ltdNet;
@@ -193,8 +197,9 @@ export default function TaxCalculator() {
       if (params.office !== null) setOffice(params.office);
       if (params.marketing !== null) setMarketing(params.marketing);
       if (params.vehicle !== null) setVehicle(params.vehicle);
+      if (params.logistics !== null) setLogistics(params.logistics);
       if (params.distribution !== null) setDistribution(params.distribution);
-      if (params.revenue !== null || params.distribution !== null) setUsed(true);
+      if (params.revenue !== null || params.distribution !== null || params.logistics !== null) setUsed(true);
     }, 0);
     return () => window.clearTimeout(timer);
   }, []);
@@ -222,7 +227,7 @@ export default function TaxCalculator() {
     return () => window.clearTimeout(timer);
   }, [notice]);
 
-  const shareLink = `https://mukellefdostu.com/?gelir=${revenue}&personel=${staff}&ofis=${office}&pazarlama=${marketing}&arac=${vehicle}&kar=${profit}&senaryo=${senaryo}&dagitim=${distribution}`;
+  const shareLink = `https://mukellefdostu.com/?gelir=${revenue}&personel=${staff}&ofis=${office}&pazarlama=${marketing}&arac=${vehicle}&lojistik=${logistics}&kar=${profit}&senaryo=${senaryo}&dagitim=${distribution}`;
 
   const rememberShare = () => {
     const url = new URL(window.location.href);
@@ -231,6 +236,7 @@ export default function TaxCalculator() {
     url.searchParams.set("ofis", String(office));
     url.searchParams.set("pazarlama", String(marketing));
     url.searchParams.set("arac", String(vehicle));
+    url.searchParams.set("lojistik", String(logistics));
     url.searchParams.set("kar", String(profit));
     url.searchParams.set("senaryo", senaryo);
     url.searchParams.set("dagitim", String(distribution));
@@ -333,6 +339,9 @@ export default function TaxCalculator() {
           <MoneySlider label="Ofis kirası / giderleri" value={office} min={0} max={3_000_000} step={10_000} onChange={(value) => { markUsed(); setOffice(value); }} />
           <MoneySlider label="Pazarlama / reklam" value={marketing} min={0} max={3_000_000} step={10_000} onChange={(value) => { markUsed(); setMarketing(value); }} />
           <MoneySlider label="Araç / ulaşım" value={vehicle} min={0} max={3_000_000} step={10_000} onChange={(value) => { markUsed(); setVehicle(value); }} />
+          <div className="sm:col-span-2">
+            <MoneySlider label="Lojistik / depo / kargo" value={logistics} min={0} max={12_000_000} step={1_000} onChange={(value) => { markUsed(); setLogistics(value); }} />
+          </div>
         </div>
 
         <div className="flex items-center justify-between gap-3 rounded-xl border border-teal-800 bg-teal-950/40 px-4 py-3">
@@ -491,6 +500,7 @@ export default function TaxCalculator() {
                 <div className="flex justify-between gap-3"><dt>Ofis</dt><dd>{tl(office)}</dd></div>
                 <div className="flex justify-between gap-3"><dt>Pazarlama</dt><dd>{tl(marketing)}</dd></div>
                 <div className="flex justify-between gap-3"><dt>Araç</dt><dd>{tl(vehicle)}</dd></div>
+                <div className="flex justify-between gap-3"><dt>Lojistik</dt><dd>{tl(logistics)}</dd></div>
                 <div className="flex justify-between gap-3"><dt>Vergi öncesi kâr</dt><dd>{tl(profit)}</dd></div>
                 <div className="flex justify-between gap-3"><dt>Dağıtım</dt><dd>%{distribution}</dd></div>
                 <div className="flex justify-between gap-3"><dt>Öne çıkan senaryo</dt><dd>{winnerName}</dd></div>
