@@ -43,6 +43,33 @@ export async function POST(request: Request) {
       return deliverLead(name, phone, topic);
     }
 
+    if (body.kind === "tecil") {
+      const email = typeof body.email === "string" ? body.email.trim() : "";
+      const note = typeof body.note === "string" ? body.note.trim().slice(0, 280) : "";
+      const debt = amount(body.debt, 1_000_000_000);
+      const months = amount(body.months, 60);
+      const rate = amount(body.rate, 100);
+      const interest = amount(body.interest, 1_000_000_000);
+      const total = amount(body.total, 1_000_000_000);
+      if (!name || !phone || debt === null || months === null || months < 3 || rate === null || interest === null || total === null) {
+        return NextResponse.json({ success: false, error: "Ad, telefon ve tecil özeti gerekli." }, { status: 400 });
+      }
+      if (email && !email.includes("@")) {
+        return NextResponse.json({ success: false, error: "E-posta adresini kontrol edin." }, { status: 400 });
+      }
+      const topic = [
+        "Tecil faizi planı",
+        `borç ${money(debt)}`,
+        `${months} ay`,
+        `oran %${rate}`,
+        `tecil faizi ${money(interest)}`,
+        `toplam ödeme ${money(total)}`,
+        email ? `e-posta ${email}` : "",
+        note ? `not ${note}` : "",
+      ].filter(Boolean).join(" | ");
+      return deliverLead(name, phone, topic);
+    }
+
     const topic = body.topic;
 
     if (!name || !phone || !isLeadTopic(topic)) {
